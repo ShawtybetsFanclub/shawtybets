@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shawtybets ❤️</title>
+    <link rel="icon" type="image/png" href="./axe.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #00c9a7);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+        cursor: none;
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        max-width: 90%;
+        width: 400px;
+        z-index: 2;
+        position: relative;
+        margin-bottom: 40px;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow:
+          0 0 20px rgba(255, 255, 255, 0.6),
+          0 0 40px rgba(255, 0, 255, 0.4);
+      }
+      .card h1 {
+        font-family: "Quicksand", sans-serif;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+      }
+      .card p {
+        font-size: 1.1rem;
+        margin-top: 0;
+      }
+      .custom-cursor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 14px;
+        font-weight: 500;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding: 4px 8px;
+        border-radius: 10px;
+        font-family: "Poppins", sans-serif;
+        transform: translate(-50%, -50%);
+        user-select: none;
+        backdrop-filter: blur(6px);
+      }
+      .player-heart {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: url("https://cdn-icons-png.flaticon.com/512/833/833472.png")
+          no-repeat center;
+        background-size: contain;
+        animation: floatHeart 2s infinite ease-in-out alternate;
+        opacity: 0.8;
+      }
+      .hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+      .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: url("https://cdn-icons-png.flaticon.com/512/833/833472.png")
+          no-repeat center;
+        background-size: contain;
+        animation: float 10s linear infinite;
+        opacity: 0.6;
+      }
+      .heart-trail {
+        position: fixed;
+        width: 16px;
+        height: 16px;
+        background: url("https://cdn-icons-png.flaticon.com/512/833/833472.png")
+          no-repeat center;
+        background-size: contain;
+        pointer-events: none;
+        animation: heart-fade 0.8s ease-out forwards;
+        z-index: 9998;
+      }
+      @keyframes heart-fade {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-20px) scale(1.3);
+        }
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0.5);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+      @keyframes floatHeart {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-10px);
+        }
+      }
+      .cloriis-heart {
+        left: -20px;
+        top: -10px;
+      }
+      .peril-heart {
+        right: -20px;
+        top: -10px;
+      }
+      .heart:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .heart:nth-child(2) {
+        left: 20%;
+        animation-delay: 2s;
+      }
+      .heart:nth-child(3) {
+        left: 35%;
+        animation-delay: 4s;
+      }
+      .heart:nth-child(4) {
+        left: 50%;
+        animation-delay: 1s;
+      }
+      .heart:nth-child(5) {
+        left: 65%;
+        animation-delay: 3s;
+      }
+      .heart:nth-child(6) {
+        left: 80%;
+        animation-delay: 5s;
+      }
+      .heart:nth-child(7) {
+        left: 90%;
+        animation-delay: 6s;
+      }
+      .minecraft-scene {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        height: 200px;
+        margin-top: -20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        z-index: 2;
+      }
+      .player {
+        width: 120px;
+        height: 120px;
+        background-size: cover;
+        position: relative;
+        animation: bounce 2s infinite;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        border-radius: 50%;
+      }
+      .player:hover {
+        transform: scale(1.08) translateY(-5px);
+        box-shadow:
+          0 0 20px rgba(255, 255, 255, 0.4),
+          0 0 30px rgba(173, 216, 230, 0.6);
+        z-index: 10;
+      }
+      .player-name {
+        position: absolute;
+        top: -20px;
+        width: 100%;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1rem;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .sparkle {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: url("./sparkle.png") no-repeat center;
+        background-size: contain;
+        animation: sparkle 1s infinite ease-in-out alternate;
+        opacity: 0.7;
+      }
+      .sparkle1 {
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .sparkle2 {
+        top: 60px;
+        left: 48%;
+        transform: translateX(-50%);
+        animation-delay: 0.3s;
+      }
+      @keyframes sparkle {
+        from {
+          opacity: 0.2;
+          transform: scale(1);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+      .news-banner {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        white-space: nowrap;
+        z-index: 9999;
+        height: 40px;
+        display: flex;
+        align-items: center;
+      }
+      .news-strip {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 40px;
+        overflow: hidden;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        color: white;
+        white-space: nowrap;
+        z-index: 9999;
+      }
+      .news-strip-inner {
+        display: inline-flex;
+        gap: 50px;
+        animation: ticker-loop 150s linear infinite;
+      }
+      @keyframes ticker-loop {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(0%);
+        }
+      }
+      .hanging-banner {
+        position: relative;
+        margin-top: 60px;
+        margin-bottom: -20px;
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+      .banner-strings {
+        position: relative;
+        width: 220px;
+        height: 40px;
+      }
+      .string {
+        position: absolute;
+        width: 2px;
+        height: 40px;
+        background: #ffffff88;
+        top: 0;
+      }
+      .left-string {
+        left: 25px;
+        transform: rotate(-15deg);
+      }
+      .right-string {
+        right: 25px;
+        transform: rotate(15deg);
+      }
+      .banner-text {
+        background: #ffd5ec;
+        color: #8a005f;
+        padding: 12px 24px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        font-family: "Quicksand", sans-serif;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        animation: swing 2s infinite ease-in-out;
+        transform-origin: top center;
+        margin-top: -20px;
+      }
+      @keyframes swing {
+        0% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(2deg);
+        }
+        100% {
+          transform: rotate(-2deg);
+        }
+      }
+      .swinging-axe {
+        position: absolute;
+        width: 64px;
+        animation: swing-axe 2s infinite ease-in-out;
+        z-index: 3;
+        top: 60%;
+        left: 50%;
+        transform-origin: bottom center;
+        filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.5));
+      }
+      @keyframes swing-axe {
+        0% {
+          transform: rotate(-20deg) translateX(-50%);
+        }
+        50% {
+          transform: rotate(20deg) translateX(-50%);
+        }
+        100% {
+          transform: rotate(-20deg) translateX(-50%);
+        }
+      }
+      .side-images {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        z-index: 1;
+      }
+      .left-images {
+        left: 0;
+      }
+      .right-images {
+        right: 0;
+      }
+      .polaroid {
+        position: absolute;
+        width: 100px;
+        border: 8px solid white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        transform: rotate(-5deg);
+        animation: floatPolaroid 4s ease-in-out infinite alternate;
+        cursor: none;
+        user-select: none;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+      }
+      .polaroid:nth-child(2) {
+        transform: rotate(7deg);
+        animation-delay: 1s;
+      }
+      @keyframes floatPolaroid {
+        0% {
+          transform: translateY(0) rotate(var(--angle, -5deg));
+        }
+        100% {
+          transform: translateY(-10px) rotate(var(--angle, -5deg));
+        }
+      }
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 99999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+      }
+      .lightbox-img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 12px;
+        box-shadow: 0 0 20px white;
+        animation: zoomIn 0.3s ease;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        -webkit-user-drag: none;
+      }
+      .lightbox .close {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 3rem;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+      }
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          background: rgba(0, 0, 0, 0);
+        }
+        to {
+          background: rgba(0, 0, 0, 0.8);
+        }
+      }
+      .chasing-cat {
+        position: fixed;
+        width: 80px;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s linear;
+      }
+      .floating-header {
+        position: fixed;
+        top: 120px;
+        width: 100%;
+        text-align: center;
+        font-size: 3rem;
+        font-family: "Quicksand", sans-serif;
+        color: #fff;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        opacity: 0.8;
+        pointer-events: none;
+      }
+      .clouds-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .cloud {
+        position: absolute;
+        left: -150px;
+        opacity: 0.08;
+        animation-name: floatClouds;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      @keyframes floatClouds {
+        0% {
+          transform: translateX(0) translateY(0);
+        }
+        50% {
+          transform: translateX(110vw) translateY(10px);
+        }
+        100% {
+          transform: translateX(110vw) translateY(0);
+        }
+      }
+      .footer-note {
+        font-size: 1rem;
+        text-align: center;
+        max-width: 500px;
+        margin-top: 10px;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts">
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+    </div>
+    <div class="clouds-container"></div>
+    <div class="news-banner">
+      <div class="news-strip">
+        <div class="news-strip-inner" id="newsStrip"></div>
+      </div>
+    </div>
+    <div class="floating-header">💖 comu & shawtybets forever 💖</div>
+    <div class="hanging-banner">
+      <div class="banner-strings"></div>
+      <div class="banner-text">i think im in love w you Shawtybets...</div>
+    </div>
+    <img src="./cat.gif" id="cat" class="chasing-cat" />
+    <div class="card">
+      <h1>Thank you for being my valentine ❤️</h1>
+      <br />
+      <p>
+        You give me something to look forward to everyday. Every time I think of
+        you Shawtybets, the world feels warmer.
+      </p>
+      <p>
+        Made with love, because you deserve it all <br /><i
+          >— more than words can express</i
+        >
+      </p>
+    </div>
+    <div class="minecraft-scene">
+      <div
+        class="player"
+        style="background-image: url(&quot;./cloriis.png&quot;)"
+      >
+        <div class="player-name">Shawtybets</div>
+        <div class="player-heart cloriis-heart"></div>
+      </div>
+      <div class="sparkle sparkle1"></div>
+      <div class="sparkle sparkle2"></div>
+      <div
+        class="player"
+        style="
+          background-image: url(&quot;./perileyes.png&quot;);
+          transform: scaleX(-1);
+        "
+      >
+        <div class="player-name">comu</div>
+        <div class="player-heart peril-heart"></div>
+      </div>
+    </div>
+    <img class="swinging-axe" src="./axe.png" />
+    <div class="footer-note">
+      Whether it's capping koths on Purple Prison or owning noobs on CS, <br />
+      I really wouldn't wanna do it with anyone else. <br />
+      - comu
+    </div>
+    <div class="side-images left-images">
+      <img src="./image0.png" class="polaroid" style="top: 10%; left: 10%" />
+      <img src="./image1.png" class="polaroid" style="top: 19%; left: 10%" />
+      <img src="./image2.png" class="polaroid" style="top: 34%; left: 5%" />
+      <img src="./image3.png" class="polaroid" style="top: 47%; left: 5%" />
+      <img src="./image5.png" class="polaroid" style="top: 60%; left: 5%" />
+      <img src="./image6.png" class="polaroid" style="top: 68%; left: 5%" />
+      <img src="./image7.png" class="polaroid" style="top: 81%; left: 5%" />
+      <img src="./image8.png" class="polaroid" style="top: 92%; left: 5%" />
+    </div>
+    <div class="side-images right-images">
+      <img src="./image9.png" class="polaroid" style="top: 10%; right: 10%" />
+      <img src="./image10.png" class="polaroid" style="top: 17%; right: 10%" />
+      <img src="./image11.png" class="polaroid" style="top: 37%; right: 10%" />
+      <img src="./image12.png" class="polaroid" style="top: 45%; right: 10%" />
+      <img src="./image13.png" class="polaroid" style="top: 56%; right: 10%" />
+      <img src="./image14.png" class="polaroid" style="top: 69%; right: 10%" />
+      <img src="./image4.png" class="polaroid" style="top: 77%; right: 10%" />
+      <img src="./image15.png" class="polaroid" style="top: 85%; right: 10%" />
+      <img src="./foryou.jpg" class="polaroid" style="top: 93%; right: 10%" />
+    </div>
+    <div id="lightbox" class="lightbox">
+      <span id="lightboxClose" class="close">&times;</span>
+      <img id="lightboxImg" class="lightbox-img" src="" />
+    </div>
+    <script>
+      const cursor = document.createElement("div");
+      cursor.classList.add("custom-cursor");
+      cursor.innerText = "comu x shawtybets 4L";
+      document.body.appendChild(cursor);
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+        const trailHeart = document.createElement("div");
+        trailHeart.classList.add("heart-trail");
+        trailHeart.style.left = e.clientX + "px";
+        trailHeart.style.top = e.clientY + "px";
+        document.body.appendChild(trailHeart);
+        setTimeout(() => {
+          trailHeart.remove();
+        }, 800);
+      });
+      const headlines = [
+        "BREAKING: Shawtybets officially cutest girl alive 💕",
+        "Comu blew up by creeper while distracted thinking about Shawtybets",
+        "Update: Comu caught simping again 😳",
+        "Shawtybets spotted with 100 dubs of omegas",
+        "Comu x Shawtybets is now canon 🌟",
+        "Sources confirm: she thinks Comu is kinda cute 😳",
+        "Shawtybets lands three crits in a row — Comu stunned",
+        "Shawtybets's smile now classified as illegal in 14 countries 😭",
+        "Sources confirm: she thinks PerilEComuyes is kinda cute 😳",
+        "Experts agree: this couple is unbreakable",
+        "New potion effect discovered: Love",
+        "Villagers gossiping: 'Have you seen those two?'",
+        "Witnesses say Comu dropped his axe mid-fight when she smiled",
+        "Local man builds dirt hut for girlfriend, calls it 'romantic base'",
+        "Someone tried to pot Shawtybets. Comu logged in immediately. 🗡️",
+        "Comu caught staring at Shawtybets during PvP match",
+        "Shawtybets's laugh now considered a national treasure 😹",
+        "Comu's new strategy: 'Just think about Shawtybets and win'",
+        "Experts say: 'This is the cutest couple we've ever seen'",
+        "BREAKING: Shawtybets officially cutest girl alive 💕",
+        "WEATHER: 100% chance of butterflies when Shawtybets's around 🦋",
+        "BREAKING: Comu forgot how to pvp after seeing Shawtybets in chat",
+        "Comu builds redstone heart that only activates for Shawtybets ❤️",
+        "Shawtybets spotted being adorable again, shocking absolutely no one",
+        "BREAKING: Shawtybets crowned princess of the world 👑",
+      ];
+      const newsStrip = document.getElementById("newsStrip");
+      headlines.forEach((text) => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        span.style.whiteSpace = "nowrap";
+        newsStrip.appendChild(span);
+      });
+      headlines.forEach((text) => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        span.style.whiteSpace = "nowrap";
+        newsStrip.appendChild(span);
+      });
+      const polaroids = document.querySelectorAll(".polaroid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+      polaroids.forEach((img) => {
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightbox.style.display = "flex";
+        });
+      });
+      lightboxClose.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        lightboxImg.src = "";
+      });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.style.display = "none";
+          lightboxImg.src = "";
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          lightbox.style.display = "none";
+          lightboxImg.src = "";
+        }
+      });
+
+      const cat = document.getElementById("cat");
+      let catX = 0,
+        catY = 0;
+      let mouseX = 0,
+        mouseY = 0;
+      let lastX = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX - 40;
+        mouseY = e.clientY - 60;
+      });
+
+      function animateCat() {
+        catX += (mouseX - catX) * 0.005;
+        catY += (mouseY - catY) * 0.005;
+
+        cat.style.left = catX + "px";
+        cat.style.top = catY + "px";
+
+        const dx = mouseX - catX;
+
+        if (Math.abs(dx) > 1) {
+          cat.style.transform = dx < 0 ? "scaleX(-1)" : "scaleX(1)";
+        }
+
+        requestAnimationFrame(animateCat);
+      }
+
+      animateCat();
+
+      const heartsContainer = document.querySelector(".hearts");
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        const left = Math.random() * 100;
+        heart.style.left = `${left}%`;
+
+        const delay = Math.random() * 10;
+        heart.style.animationDelay = `${delay}s`;
+
+        const duration = 8 + Math.random() * 8;
+        heart.style.animationDuration = `${duration}s`;
+
+        const size = 16 + Math.random() * 10;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+
+        heartsContainer.appendChild(heart);
+      }
+
+      const cloudContainer = document.querySelector(".clouds-container");
+
+      for (let i = 0; i < 15; i++) {
+        const cloud = document.createElement("img");
+        cloud.src = "./cloud.png";
+        cloud.classList.add("cloud");
+
+        cloud.style.top = `${Math.random() * 90 + 5}%`;
+
+        cloud.style.animationDuration = `${20 + Math.random() * 40}s`;
+
+        cloud.style.animationDelay = `${Math.random() * 20}s`;
+
+        const size = 50 + Math.random() * 100;
+        cloud.style.width = `${size}px`;
+
+        cloudContainer.appendChild(cloud);
+      }
+    </script>
+  </body>
+</html>
